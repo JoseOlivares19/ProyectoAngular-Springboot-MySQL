@@ -1,0 +1,30 @@
+<div class="d-flex justify-content-between align-items-center bg-light p-3 rounded-3 shadow-sm mb-4">
+  <h4 class="mb-0 text-primary fw-bold">Cursos Disponibles</h4>
+  <div>
+    <button class="btn btn-outline-secondary me-2" routerLink="/">Inicio</button>
+    <button class="btn btn-primary me-2" routerLink="/cursos">Cursos</button>
+    <button class="btn btn-success" routerLink="/matricula">Matrícula</button>
+  </div>
+</div>
+
+<div class="row">
+  @for (curso of cursos; track $index) {
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm border-0" [ngClass]="{'border-bottom border-danger border-3': curso.vacantes === 0, 'border-bottom border-success border-3': curso.vacantes > 0}">
+        <div class="card-body">
+          <h5 class="card-title fw-bold text-dark">{{ curso.nombre | uppercase }}</h5>
+          <h6 class="card-subtitle mb-3 text-muted">Código: {{ curso.codigo }}</h6>
+          <div class="bg-light p-3 rounded text-secondary">
+            <span class="d-block mb-2">Créditos: <span class="fw-semibold text-dark">{{ curso.creditos }}</span></span>
+            <span class="d-block mb-2">Modalidad: <span class="fw-semibold text-dark">{{ curso.modalidad }}</span></span>
+            <span class="d-block">Vacantes: 
+              <span class="badge" [ngClass]="{'bg-danger': curso.vacantes === 0, 'bg-success': curso.vacantes > 0}">
+                {{ curso.vacantes > 0 ? curso.vacantes : 'Sin vacantes' }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

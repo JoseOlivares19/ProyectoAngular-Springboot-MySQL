@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="card mx-auto" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">Registrar Nueva Incidencia</div>
+    <div class="card-body">
+      @if (mensajeExito) { <div class="alert alert-success">Incidencia registrada con éxito.</div> }
+      @if (mensajeError) { <div class="alert alert-danger">Error de conexión al enviar.</div> }
+
+      <form (ngSubmit)="registrar()">
+        <div class="mb-3">
+          <label>Aula</label>
+          <input type="text" class="form-control" [(ngModel)]="incidencia.aula" name="aula" required>
+        </div>
+        <div class="mb-3">
+          <label>Equipo</label>
+          <input type="text" class="form-control" [(ngModel)]="incidencia.equipo" name="equipo" required>
+        </div>
+        <div class="mb-3">
+          <label>Tipo</label>
+          <select class="form-select" [(ngModel)]="incidencia.tipo" name="tipo" required>
+            <option value="Hardware">Hardware</option>
+            <option value="Software">Software</option>
+            <option value="Red">Red</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label>Descripción</label>
+          <textarea class="form-control" [(ngModel)]="incidencia.descripcion" name="descripcion" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Enviar Registro</button>
+      </form>
+    </div>
+  </div>
+</div>

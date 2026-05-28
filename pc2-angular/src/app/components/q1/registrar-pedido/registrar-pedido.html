@@ -1,0 +1,44 @@
+<div class="mb-3">
+  <button class="btn btn-secondary me-2" routerLink="/">Inicio</button>
+  <button class="btn btn-primary me-2" routerLink="/productos">Productos</button>
+  <button class="btn btn-success" routerLink="/registrar-pedido">Registrar Pedido</button>
+</div>
+<div class="container mt-4">
+  <div class="card mx-auto" style="max-width: 500px;">
+    <div class="card-header bg-primary text-white">
+      <h4>Registrar Nuevo Pedido</h4>
+    </div>
+    <div class="card-body">
+      @if (mensajeExito) {
+        <div class="alert alert-success">
+          Pedido registrado correctamente.
+        </div>
+      }
+
+      <form (ngSubmit)="registrar()">
+        <div class="mb-3">
+          <label class="form-label">Nombre del Estudiante</label>
+          <input type="text" class="form-control" [(ngModel)]="pedido.nombreEstudiante" name="nombreEstudiante" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Producto</label>
+          <select class="form-select" [(ngModel)]="pedido.producto" name="producto" required>
+            <option value="" disabled selected>Seleccione un producto</option>
+            @for (prod of productos; track prod.id) {
+              <option [value]="prod.nombre">{{ prod.nombre }}</option>
+            }
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Cantidad</label>
+          <input type="number" class="form-control" [(ngModel)]="pedido.cantidad" name="cantidad" min="1" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Observación</label>
+          <textarea class="form-control" [(ngModel)]="pedido.observacion" name="observacion" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Enviar Pedido</button>
+      </form>
+    </div>
+  </div>
+</div>

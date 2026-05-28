@@ -1,0 +1,59 @@
+<div class="mb-3">
+  <button class="btn btn-secondary me-2" routerLink="/">Inicio</button>
+  <button class="btn btn-primary me-2" routerLink="/cursos">Cursos</button>
+  <button class="btn btn-success" routerLink="/matricula">Matrícula</button>
+</div>
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-primary text-white">Formulario de Matrícula</div>
+        <div class="card-body">
+          <form (ngSubmit)="enviarSolicitud()">
+            <div class="mb-3">
+              <label>Nombre del Estudiante</label>
+              <input type="text" class="form-control" [(ngModel)]="matricula.nombre" name="nombre" required>
+            </div>
+            <div class="mb-3">
+              <label>Código de Estudiante</label>
+              <input type="text" class="form-control" [(ngModel)]="matricula.codigoEstudiante" name="codigoEstudiante" required>
+            </div>
+            <div class="mb-3">
+              <label>Curso</label>
+              <select class="form-select" [(ngModel)]="matricula.curso" name="curso" required>
+                <option value="" disabled selected>Seleccione un curso</option>
+                @for (curso of cursos; track curso.id) {
+                  <option [value]="curso.nombre">{{ curso.nombre }}</option>
+                }
+              </select>
+            </div>
+            <div class="mb-3">
+              <label>Turno</label>
+              <select class="form-select" [(ngModel)]="matricula.turno" name="turno" required>
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noche">Noche</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Enviar Solicitud</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      @if (resumenMatricula) {
+        <div class="card border-success">
+          <div class="card-header bg-success text-white">Resumen de Matrícula</div>
+          <div class="card-body">
+            <p><strong>ID de Solicitud:</strong> {{ resumenMatricula.id }}</p>
+            <p><strong>Estudiante:</strong> {{ resumenMatricula.nombre }} ({{ resumenMatricula.codigoEstudiante }})</p>
+            <p><strong>Curso Asignado:</strong> {{ resumenMatricula.curso }}</p>
+            <p><strong>Turno:</strong> {{ resumenMatricula.turno }}</p>
+            <div class="alert alert-success mt-3">¡Matrícula procesada correctamente!</div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
